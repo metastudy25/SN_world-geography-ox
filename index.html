@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수능 세계지리 O/X 퀴즈 | 이든관리형학습센터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --eden: #1a5c45;
+    --eden-light: #2a7d5f;
+    --eden-pale: #e6f4ef;
+    --eden-mid: #b8ddd0;
+    --gold: #c9a84c;
+    --gold-pale: #fdf6e3;
+    --coral: #c0392b;
+    --coral-pale: #fdf0ee;
+    --ink: #1a1a2e;
+    --ink-mid: #3d3d5c;
+    --muted: #7a7a9a;
+    --surface: #f7f9f8;
+    --white: #ffffff;
+    --border: rgba(26,92,69,0.12);
+    --shadow: 0 2px 20px rgba(26,92,69,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* Header */
+  .site-header {
+    background: var(--eden);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .logo {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    color: var(--white);
+    letter-spacing: 0.5px;
+  }
+  .logo span { color: var(--gold); font-weight: 700; }
+  .header-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* Main container */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* Intro card */
+  .intro-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .intro-card .subject-tag {
+    display: inline-block;
+    background: var(--eden);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .intro-card h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+  .intro-card p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item { text-align: center; }
+  .stat-item .val {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--eden);
+  }
+  .stat-item .lbl {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Filter */
+  .filter-wrap {
+    margin-bottom: 20px;
+  }
+  .filter-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .f-btn {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--ink-mid);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .f-btn:hover { border-color: var(--eden); color: var(--eden); }
+  .f-btn.active {
+    background: var(--eden);
+    color: var(--white);
+    border-color: var(--eden);
+  }
+
+  /* Progress */
+  .progress-section { margin-bottom: 18px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-meta .qcount {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--eden);
+  }
+  .progress-meta .score-tag {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .prog-track {
+    height: 5px;
+    background: var(--eden-pale);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: var(--eden);
+    border-radius: 999px;
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* Quiz card */
+  .quiz-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    animation: slideUp 0.22s ease;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .q-unit {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--eden);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .q-unit::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .q-text {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 24px;
+    word-break: keep-all;
+  }
+
+  /* Choices */
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .btn-choice {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 28px;
+    padding: 18px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.16s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--ink);
+  }
+  .btn-choice .choice-label {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .btn-choice:hover:not(:disabled) {
+    border-color: var(--eden);
+    background: var(--eden-pale);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26,92,69,0.12);
+  }
+  .btn-choice:active:not(:disabled) { transform: translateY(0); }
+  .btn-choice.correct {
+    border-color: var(--eden);
+    background: var(--eden-pale);
+    color: var(--eden);
+  }
+  .btn-choice.wrong {
+    border-color: var(--coral);
+    background: var(--coral-pale);
+    color: var(--coral);
+  }
+  .btn-choice.ghost {
+    opacity: 0.35;
+    border-color: var(--eden);
+    background: var(--eden-pale);
+  }
+
+  /* Result badge */
+  .result-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    animation: popIn 0.2s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .result-badge.correct-badge {
+    background: var(--eden-pale);
+    color: var(--eden);
+    border: 1px solid var(--eden-mid);
+  }
+  .result-badge.wrong-badge {
+    background: var(--coral-pale);
+    color: var(--coral);
+    border: 1px solid rgba(192,57,43,0.2);
+  }
+  .result-badge .icon { font-size: 18px; }
+
+  /* Explanation */
+  .expl-box {
+    display: none;
+    background: #fafbfa;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--eden);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--ink-mid);
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .expl-box.show { display: block; }
+  .expl-box strong { color: var(--eden); font-weight: 700; }
+
+  /* Next button */
+  .btn-next {
+    display: none;
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--eden);
+    background: var(--eden);
+    color: var(--white);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s;
+    letter-spacing: 0.5px;
+  }
+  .btn-next:hover { background: var(--eden-light); transform: translateY(-1px); }
+  .btn-next:active { transform: translateY(0); }
+
+  /* Score screen */
+  .score-screen {
+    display: none;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 28px 28px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    animation: slideUp 0.3s ease;
+  }
+  .score-ring-wrap { position: relative; width: 130px; height: 130px; margin: 0 auto 20px; }
+  .score-ring-wrap svg { width: 130px; height: 130px; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: var(--eden-pale); stroke-width: 8; }
+  .ring-fill {
+    fill: none; stroke: var(--eden); stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s cubic-bezier(.4,0,.2,1);
+  }
+  .score-inner {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .score-inner .num {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--eden);
+    line-height: 1;
+  }
+  .score-inner .denom { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .score-msg {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .score-sub {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    white-space: pre-line;
+    margin-bottom: 24px;
+  }
+  .stats-cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .sc-card {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 14px 10px;
+    border: 1px solid var(--border);
+  }
+  .sc-card .sc-lbl { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .sc-card .sc-val { font-family: 'Noto Serif KR', serif; font-size: 24px; font-weight: 700; }
+  .sc-card.good .sc-val { color: var(--eden); }
+  .sc-card.bad .sc-val { color: var(--coral); }
+  .sc-card.neutral .sc-val { color: var(--ink); }
+  .btn-row { display: flex; gap: 10px; }
+  .btn-act {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.3px;
+  }
+  .btn-act.primary {
+    background: var(--eden);
+    color: var(--white);
+    border: none;
+  }
+  .btn-act.primary:hover { background: var(--eden-light); }
+  .btn-act.secondary {
+    background: var(--white);
+    color: var(--eden);
+    border: 1.5px solid var(--eden);
+  }
+  .btn-act.secondary:hover { background: var(--eden-pale); }
+  .btn-act.secondary:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  /* Footer */
+  .site-footer {
+    background: var(--eden);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    margin-top: 40px;
+  }
+  .site-footer strong { color: rgba(255,255,255,0.85); }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .container { padding: 20px 14px 50px; }
+    .quiz-card { padding: 22px 18px; }
+    .q-text { font-size: 15px; }
+    .btn-choice { font-size: 24px; padding: 16px; }
+    .stats-row { gap: 16px; }
+    .intro-card { padding: 22px 18px; }
+    .intro-card h1 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo"><span>EDEN</span> 이든관리형학습센터</div>
+  <div class="header-label">수능 세계지리</div>
+</header>
+
+<main class="container">
+
+  <div class="intro-card">
+    <div class="subject-tag">SUNEUNG · WORLD GEOGRAPHY</div>
+    <h1>세계지리 O/X 개념 퀴즈</h1>
+    <p>수능 출제 빈도 높은 핵심 개념 50문항 — 단원별 집중 학습 가능</p>
+    <div class="stats-row">
+      <div class="stat-item"><div class="val">50</div><div class="lbl">총 문항</div></div>
+      <div class="stat-item"><div class="val">8</div><div class="lbl">단원</div></div>
+      <div class="stat-item"><div class="val">O/X</div><div class="lbl">유형</div></div>
+    </div>
+  </div>
+
+  <div class="filter-wrap">
+    <div class="filter-label">단원 선택</div>
+    <div class="filter-row" id="filter-row"></div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-meta">
+      <span class="qcount" id="q-count">1 / 50</span>
+      <span class="score-tag" id="score-live">점수: 0</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:2%"></div></div>
+  </div>
+
+  <div class="quiz-card" id="quiz-card">
+    <div class="q-unit" id="q-unit">I. 세계화와 지역 이해</div>
+    <div class="q-text" id="q-text"></div>
+    <div class="choices">
+      <button class="btn-choice" id="btn-o" onclick="answer('O')">
+        ⭕ <span class="choice-label">O</span>
+      </button>
+      <button class="btn-choice" id="btn-x" onclick="answer('X')">
+        ❌ <span class="choice-label">X</span>
+      </button>
+    </div>
+    <div id="result-area"></div>
+    <div class="expl-box" id="expl-box"></div>
+    <button class="btn-next" id="btn-next" onclick="nextQ()">다음 문제 →</button>
+  </div>
+
+  <div class="score-screen" id="score-screen">
+    <div class="score-ring-wrap">
+      <svg viewBox="0 0 130 130">
+        <circle class="ring-bg" cx="65" cy="65" r="52"/>
+        <circle class="ring-fill" id="ring-fill" cx="65" cy="65" r="52"
+          stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+      </svg>
+      <div class="score-inner">
+        <div class="num" id="final-num">0</div>
+        <div class="denom" id="final-denom">/ 50</div>
+      </div>
+    </div>
+    <div class="score-msg" id="score-msg"></div>
+    <div class="score-sub" id="score-sub"></div>
+    <div class="stats-cards">
+      <div class="sc-card good"><div class="sc-lbl">정답</div><div class="sc-val" id="st-ok">0</div></div>
+      <div class="sc-card bad"><div class="sc-lbl">오답</div><div class="sc-val" id="st-no">0</div></div>
+      <div class="sc-card neutral"><div class="sc-lbl">정답률</div><div class="sc-val" id="st-pct">0%</div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-act primary" onclick="restart()">처음부터 다시</button>
+      <button class="btn-act secondary" id="btn-wrong" onclick="retryWrong()">오답만 다시</button>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <strong>미사이든학원 · 이든관리형학습센터</strong> &nbsp;|&nbsp; 수능 세계지리 O/X 퀴즈 &nbsp;|&nbsp; 무단 배포 금지
+</footer>
+
+<script>
+const ALL = [
+  {n:"01",t:"I. 세계화와 지역 이해",q:"알 이드리시의 세계 지도는 크리스트교의 세계관이 반영되어 있으며 지도의 위쪽이 동쪽을 향한다.",a:"X",e:"알 이드리시 세계 지도는 이슬람교의 세계관을 반영하며, 지도의 위쪽이 남쪽을 가리킵니다."},
+  {n:"02",t:"I. 세계화와 지역 이해",q:"혼일강리역대국도지도는 아메리카 대륙이 표현되어 있지 않으나, 경위선망을 사용하여 위치를 정확하게 표현하였다.",a:"X",e:"아메리카 대륙이 생략된 것은 맞으나, 경위선망의 개념은 적용되지 않았습니다."},
+  {n:"03",t:"I. 세계화와 지역 이해",q:"프톨레마이오스의 세계 지도는 지구가 구체라는 인식을 바탕으로 제작되었으며, 나침반을 이용한 항해에 널리 사용되었다.",a:"X",e:"지구 구체설과 경위선망이 적용되었으나, 나침반을 이용한 항해용으로 널리 사용된 것은 메르카토르의 세계 지도입니다."},
+  {n:"04",t:"II. 세계의 자연환경",q:"적도 수렴대의 영향을 연중 받는 열대 우림 기후(Af) 지역은 기온의 일교차보다 기온의 연교차가 크게 나타난다.",a:"X",e:"열대 우림 기후를 포함한 저위도 열대 기후 지역은 기온의 연교차보다 일교차가 훨씬 큽니다."},
+  {n:"05",t:"II. 세계의 자연환경",q:"사바나 기후(Aw) 지역은 적도 수렴대와 아열대 고압대의 영향을 교대로 받아 건기와 우기가 뚜렷하며, 여름이 건기이다.",a:"X",e:"사바나 기후는 여름에 적도 수렴대의 영향을 받아 우기가 되고, 겨울에 아열대 고압대의 영향을 받아 건기가 됩니다."},
+  {n:"06",t:"II. 세계의 자연환경",q:"북반구의 지중해성 기후(Cs) 지역은 7월에 아열대 고압대의 영향을 받아 고온 건조한 날씨가 나타난다.",a:"O",e:"북반구 지중해성 기후는 여름인 7월에 아열대 고압대가 북상하면서 영향을 받아 강수량이 적고 고온 건조해집니다."},
+  {n:"07",t:"II. 세계의 자연환경",q:"남반구의 서안 해양성 기후(Cfb) 지역은 1월에 편서풍의 영향을 받아 강수량이 집중되는 우기가 나타난다.",a:"X",e:"서안 해양성 기후는 연중 편서풍과 난류의 영향을 받아 건기와 우기의 구분 없이 강수가 비교적 고르게 내립니다."},
+  {n:"08",t:"II. 세계의 자연환경",q:"온대 겨울 건조 기후(Cw)는 여름에 고온 다습하고 겨울에 한랭 건조하며, 지중해성 기후보다 기온의 연교차가 작다.",a:"X",e:"대륙 동안에 위치한 온대 겨울 건조 기후(Cw)는 대륙의 영향을 강하게 받아 대륙 서안의 지중해성 기후(Cs)보다 기온의 연교차가 큽니다."},
+  {n:"09",t:"II. 세계의 자연환경",q:"열대 고산 기후(H) 지역은 해발 고도가 높아 일 년 내내 서늘한 상춘 기후가 나타나며, 열대 우림 기후 지역보다 기온의 연교차가 크다.",a:"X",e:"열대 고산 기후도 저위도에 위치하므로 기온의 연교차가 매우 작게 나타납니다."},
+  {n:"10",t:"II. 세계의 자연환경",q:"툰드라 기후(ET)는 최난월 평균 기온이 0℃ 미만으로 연중 얼음으로 덮여 있어 식생이 자랄 수 없다.",a:"X",e:"최난월 평균 기온 0℃ 미만은 빙설 기후(EF)이며, 툰드라 기후는 최난월 평균 0~10℃로 여름철에 이끼류 등 식생이 자랍니다."},
+  {n:"11",t:"II. 세계의 자연환경",q:"타이가(Taiga)라 불리는 넓은 침엽수림 지대는 주로 남반구의 냉대 기후 지역에 넓게 분포한다.",a:"X",e:"남반구에는 냉대 기후가 나타나는 위도대에 대륙이 거의 없으므로, 타이가는 북반구에 넓게 분포합니다."},
+  {n:"12",t:"II. 세계의 자연환경",q:"구조토는 주로 툰드라 기후 지역에서 토양의 동결과 융해가 반복되면서 형성되는 다각형 모양의 지형이다.",a:"O",e:"툰드라 지역의 활동층이 여름에 녹고 겨울에 어는 과정이 반복되며 자갈과 진흙이 분리되어 구조토가 형성됩니다."},
+  {n:"13",t:"II. 세계의 자연환경",q:"카르스트 지형의 탑 카르스트와 돌리네는 기반암인 석회암이 물리적 풍화 작용을 집중적으로 받아 형성된다.",a:"X",e:"카르스트 지형은 석회암이 빗물이나 지하수에 녹는 화학적 풍화(용식 작용)를 받아 형성됩니다."},
+  {n:"14",t:"II. 세계의 자연환경",q:"신기 습곡 산지인 히말라야산맥은 대륙판과 대륙판이 충돌하여 형성되었으며, 지각이 두꺼워 화산 활동이 매우 활발하다.",a:"X",e:"히말라야산맥은 대륙판끼리 충돌하여 지각이 매우 두껍기 때문에 지진은 자주 발생하지만 화산 활동은 발달하기 어렵습니다."},
+  {n:"15",t:"II. 세계의 자연환경",q:"아이슬란드는 대륙판과 해양판이 수렴하는 경계에 위치하여 지진과 화산 활동이 활발하고 지열 발전이 발달하였다.",a:"X",e:"아이슬란드는 대서양 중앙 해령에 위치하여, 두 판이 서로 갈라지는 분리형(발산) 경계입니다."},
+  {n:"16",t:"II. 세계의 자연환경",q:"동아프리카 지구대는 두 개의 판이 서로 어긋나 미끄러지는 보존형 경계로, 단층호가 길게 분포한다.",a:"X",e:"동아프리카 지구대는 대륙판 내부가 서로 갈라지는 분리형(발산) 경계에 해당합니다."},
+  {n:"17",t:"II. 세계의 자연환경",q:"철광석은 주로 고생대에 형성된 고기 조산대 주변에 매장되어 있어 세계적인 대규모 광산이 이곳에 위치한다.",a:"X",e:"철광석은 주로 시·원생대에 형성된 안정육괴(순상지)에 풍부하게 매장되어 있으며, 고기 조산대에는 석탄이 널리 분포합니다."},
+  {n:"18",t:"II. 세계의 자연환경",q:"피오르(Fjord) 해안은 빙하의 침식을 받은 U자곡이 후빙기 해수면 상승으로 침수되어 형성된 복잡한 해안이다.",a:"O",e:"빙식곡(U자곡)에 바닷물이 들어와 형성된 좁고 깊은 만으로 노르웨이, 뉴질랜드 등지에서 나타납니다."},
+  {n:"19",t:"III. 세계의 인문환경",q:"세계의 1차 에너지 소비 구조에서 가장 높은 비중을 차지하는 화석 에너지는 석탄이다.",a:"X",e:"세계 1차 에너지 소비 구조에서 가장 큰 비중을 차지하는 화석 에너지는 석탄이 아니라 석유입니다."},
+  {n:"20",t:"III. 세계의 인문환경",q:"천연가스는 신생대 제3기 배사 구조에 주로 석유와 함께 매장되어 있으며, 냉동 액화 기술의 발달로 소비가 급증하였다.",a:"O",e:"천연가스는 석유와 매장 조건이 비슷하며, 냉동 액화 기술 발전으로 수송과 저장이 편리해지면서 소비량이 급증했습니다."},
+  {n:"21",t:"III. 세계의 인문환경",q:"석탄은 주로 산업 혁명 초기에 주요 동력원으로 사용되었으며, 천연가스에 비해 연소 시 대기 오염 물질 배출량이 적다.",a:"X",e:"산업 혁명 초기의 동력원은 맞지만, 석탄은 천연가스나 석유에 비해 연소 시 대기 오염 물질 배출량이 가장 많습니다."},
+  {n:"22",t:"III. 세계의 인문환경",q:"화석 에너지의 국가 간 이동량(국제 이동량)은 석탄 > 석유 > 천연가스 순으로 많다.",a:"X",e:"화석 에너지의 지리적 편재성은 석유가 가장 크며, 국제 이동량 역시 석유 > 석탄 > 천연가스 순으로 많습니다."},
+  {n:"23",t:"III. 세계의 인문환경",q:"중국은 세계 최대의 석탄 생산국이자 소비국이며, 부족한 수요를 맞추기 위해 석탄을 대량으로 수입하기도 한다.",a:"O",e:"중국은 경제 규모가 커 세계 최대의 석탄 생산국임에도 자국 내 소비량이 이를 초과하여 주요 석탄 수입국에 해당합니다."},
+  {n:"24",t:"III. 세계의 인문환경",q:"불교는 인도 북부에서 발생한 민족 종교로, 현재 인도 내에서 가장 많은 신자 수를 보유하고 있다.",a:"X",e:"불교는 보편 종교이며 인도 북부에서 발생했으나, 기원지인 인도에서는 쇠퇴하여 현재는 힌두교 신자가 압도적으로 많습니다."},
+  {n:"25",t:"III. 세계의 인문환경",q:"힌두교는 갠지스강을 성스럽게 여겨 목욕 의식을 중시하며, 돼지고기 먹는 것을 엄격히 금기시한다.",a:"X",e:"힌두교는 소를 신성시하여 소고기 식용을 금기시합니다. 돼지고기를 금기시하는 종교는 이슬람교입니다."},
+  {n:"26",t:"III. 세계의 인문환경",q:"이슬람교는 다신교적 성격을 띠며, 대표적인 종교 경관으로 화려한 불상과 둥근 돔 지붕을 가진 모스크가 있다.",a:"X",e:"이슬람교는 유일신교이며 우상 숭배를 금지하므로 불상을 두지 않고 아라베스크 문양으로 모스크를 장식합니다."},
+  {n:"27",t:"III. 세계의 인문환경",q:"크리스트교는 전 세계 신자 수가 가장 많은 종교로, 사하라 이남 아프리카에서는 이슬람교보다 신자 수 비율이 높다.",a:"O",e:"세계 신자 수 1위인 크리스트교는 식민 지배 등의 영향으로 사하라 이남 아프리카 지역에서 이슬람교보다 신자 비율이 높습니다."},
+  {n:"28",t:"III. 세계의 인문환경",q:"라틴 아메리카 지역은 앵글로아메리카보다 전체 인구 중 개신교 신자의 비중이 가톨릭교 신자 비중보다 높게 나타난다.",a:"X",e:"라틴 아메리카는 에스파냐와 포르투갈의 식민 지배 영향으로 가톨릭교 신자 비중이 압도적으로 높습니다."},
+  {n:"29",t:"III. 세계의 인문환경",q:"세계 주요 식량 작물 중 밀은 아시아의 몬순 기후 지역에서 주로 재배되며, 단위 면적당 생산량이 가장 높다.",a:"X",e:"단위 면적당 생산량이 가장 높고 아시아 몬순 기후에서 주로 자라는 것은 쌀입니다. 밀은 서늘하고 건조한 기후에서도 잘 자랍니다."},
+  {n:"30",t:"III. 세계의 인문환경",q:"옥수수는 세계 총생산량이 가장 많은 식량 작물이며, 가축의 사료나 바이오 에탄올의 원료로 많이 이용된다.",a:"O",e:"아메리카 기원의 작물인 옥수수는 총생산량이 쌀이나 밀보다 많으며 사료용 및 공업용 수요가 크게 증가했습니다."},
+  {n:"31",t:"III. 세계의 인문환경",q:"세계 최대의 소 사육 국가는 힌두교의 영향으로 소를 숭배하는 인도가 압도적인 1위를 차지한다.",a:"X",e:"세계 소 사육 두수 1위 국가는 대규모 방목이 이루어지는 브라질이며, 인도는 2위권입니다."},
+  {n:"32",t:"III. 세계의 인문환경",q:"양은 건조 기후 지대나 서안 해양성 기후 지역에서 주로 사육되며, 전 세계 사육 두수는 소보다 많지만 돼지보다는 적다.",a:"X",e:"주요 가축의 전 세계 사육 두수는 소 > 양 > 돼지 순으로 많습니다."},
+  {n:"33",t:"III. 세계의 인문환경",q:"아프리카는 유럽보다 유소년층 인구 비중이 높고 노년층 인구 비중이 낮아 중위 연령이 낮게 나타난다.",a:"O",e:"아프리카는 출생률이 높아 유소년 비중이 크기 때문에 전체 대륙 중 중위 연령이 가장 낮습니다."},
+  {n:"34",t:"III. 세계의 인문환경",q:"라틴 아메리카의 도시화율은 아시아나 아프리카보다 낮지만, 도시화의 진행 속도는 현재 가장 빠르게 나타난다.",a:"X",e:"라틴 아메리카는 개발 도상국 비중이 높음에도 유럽에 필적하는 높은 도시화율(80% 내외)로 이미 도시화 종착 단계에 진입했습니다."},
+  {n:"35",t:"III. 세계의 인문환경",q:"최상위 세계 도시는 국가의 수도인 경우가 많으며, 하위 세계 도시에 비해 생산자 서비스업의 비율이 상대적으로 낮다.",a:"X",e:"뉴욕, 런던, 도쿄 같은 최상위 세계 도시는 금융, 보험, 법률 등 생산자 서비스업이 매우 고도로 발달해 있습니다."},
+  {n:"36",t:"VI. 유럽과 북부 아메리카",q:"미국의 공업 지역은 최근 풍부한 자원과 값싼 노동력을 찾아 북동부의 러스트 벨트에서 남부의 선벨트로 이동하고 있다.",a:"O",e:"과거 철강 중심의 북동부 러스트 벨트가 쇠퇴하고, 온화한 기후와 넓은 토지를 갖춘 남부와 태평양 연안 선벨트로 첨단 산업 중심지가 이동했습니다."},
+  {n:"37",t:"VI. 유럽과 북부 아메리카",q:"멕시코는 미국, 캐나다와 USMCA를 맺고 있으며, 마킬라도라 산업 지대를 통해 무관세 수출 혜택을 누린다.",a:"O",e:"멕시코는 미국과의 국경 지대에 마킬라도라 수출 가공 단지를 조성하여, 값싼 노동력과 USMCA 협정의 관세 혜택을 기반으로 공업을 발달시켰습니다."},
+  {n:"38",t:"VI. 유럽과 북부 아메리카",q:"유럽 연합(EU)은 상품, 자본, 노동력의 자유로운 이동을 보장하지만, 회원국 전체가 단일 통화인 유로화만을 의무적으로 사용해야 한다.",a:"X",e:"EU 회원국이라 하더라도 스웨덴, 덴마크 등은 유로화를 도입하지 않고 자국의 독자적인 통화를 유지하고 있습니다."},
+  {n:"39",t:"VI. 유럽과 북부 아메리카",q:"벨기에에서는 북부의 플랑드르(네덜란드어 사용)와 남부의 왈로니아(프랑스어 사용) 간의 언어 갈등이 심각하다.",a:"O",e:"벨기에는 북부와 남부 간의 언어적 차이와 경제적 격차로 인해 분리 독립 요구를 포함한 잦은 갈등을 겪고 있습니다."},
+  {n:"40",t:"VIII. 평화와 공존의 세계",q:"카슈미르 분쟁은 주로 석유 자원의 소유권을 둘러싼 갈등으로, 파키스탄과 이란 간의 영토 분쟁이 핵심적인 원인이다.",a:"X",e:"카슈미르 분쟁은 인도(힌두교)와 파키스탄(이슬람교) 간의 종교적 영토 갈등 지역입니다."},
+  {n:"41",t:"VIII. 평화와 공존의 세계",q:"스리랑카는 불교를 믿는 다수의 신할리즈족과 힌두교를 믿는 소수의 타밀족 간에 오랜 민족 및 종교 분쟁을 겪었다.",a:"O",e:"영국 식민 지배 당시 차 플랜테이션 노동자로 이주한 타밀족(힌두교)과 원주민인 신할리즈족(불교) 간에 내전과 갈등이 지속되었습니다."},
+  {n:"42",t:"VIII. 평화와 공존의 세계",q:"오존층 파괴 문제를 해결하기 위해 국제 사회는 온실가스 배출 감축을 목표로 하는 람사르 협약을 체결하였다.",a:"X",e:"오존층 파괴 원인 물질 규제는 '몬트리올 의정서', 습지 보호는 '람사르 협약', 온실가스 감축은 '교토 의정서/파리 협정'입니다."},
+  {n:"43",t:"VIII. 평화와 공존의 세계",q:"바젤 협약은 선진국의 유해 폐기물이 개발 도상국으로 불법 이동하거나 투기되는 것을 통제하기 위해 체결되었다.",a:"O",e:"유해 폐기물의 국가 간 불법 이동과 해양 투기 등을 엄격히 규제하기 위해 맺어진 국제 환경 협약입니다."},
+  {n:"44",t:"VIII. 평화와 공존의 세계",q:"아랄해는 지구 온난화로 인한 해수면 상승으로 면적이 급격히 확대되어 주변 생태계를 파괴하고 있다.",a:"X",e:"아랄해는 주변 국가들의 지나친 관개 농업으로 하천 유입량이 줄어들어 호수 면적이 급격히 '축소'되고 사막화가 진행 중입니다."},
+  {n:"45",t:"VIII. 평화와 공존의 세계",q:"사헬 지대는 사하라 사막의 북쪽 경계에 위치하며, 한류의 영향으로 짙은 안개가 발생하지만 비가 오지 않는 한류 사막이다.",a:"X",e:"사헬 지대는 사하라 사막의 '남쪽' 가장자리(스텝 기후)로, 잦은 가뭄과 과도한 경작·방목으로 사막화가 심화되는 곳입니다."},
+  {n:"46",t:"II. 세계의 자연환경",q:"중국 북서부 내륙의 타클라마칸 사막은 아열대 고압대의 영향을 연중 강하게 받아 형성된 대표적인 사막이다.",a:"X",e:"타클라마칸 사막은 바다와 멀리 떨어진 '대륙 내부'에 위치해 수분 공급이 차단되어 형성된 사막이며, 아열대 고압대 대표 사막은 사하라입니다."},
+  {n:"47",t:"II. 세계의 자연환경",q:"적도 부근 지역은 1월과 7월 모두 강수량이 많고 건기가 뚜렷하게 나타나지 않아 연중 고른 강수 형태를 보인다.",a:"O",e:"적도 부근 열대 우림(Af) 기후는 연중 적도 수렴대의 강한 상승 기류 영향을 받아 대류성 강수가 잦고 건기가 뚜렷하지 않습니다."},
+  {n:"48",t:"II. 세계의 자연환경",q:"남반구 중위도의 뉴질랜드는 연중 무역풍의 영향을 받아 서안 해양성 기후가 나타나며 빙하 지형을 볼 수 있다.",a:"X",e:"뉴질랜드와 같은 중위도 대륙 서안의 서안 해양성 기후 지역은 무역풍이 아니라 연중 '편서풍'의 영향을 받습니다."},
+  {n:"49",t:"I. 세계화와 지역 이해",q:"지리 정보 중 해당 장소의 이름, 인구 규모, 기후 등 고유한 특성을 나타내는 정보를 공간 정보라고 한다.",a:"X",e:"장소의 형태나 위치를 나타내는 정보는 공간 정보이고, 인구·기후 등 특성을 나타내는 정보는 '속성 정보'입니다."},
+  {n:"50",t:"II. 세계의 자연환경",q:"런던은 북반구 대륙 서안에 위치하고 칭다오는 유라시아 대륙 동안에 위치하므로, 칭다오가 런던보다 기온의 연교차가 크다.",a:"O",e:"유라시아 대륙 동안(칭다오)은 대륙의 계절풍 영향을 강하게 받아 대륙 서안(런던)보다 겨울이 춥고 기온의 연교차가 훨씬 큽니다."}
+];
+
+const UNIT_MAP = {
+  'I':'I. 세계화와 지역 이해',
+  'II':'II. 세계의 자연환경',
+  'III':'III. 세계의 인문환경',
+  'IV':'IV. 몬순 아시아와 오세아니아',
+  'V':'V. 건조 아시아와 북부 아프리카',
+  'VI':'VI. 유럽과 북부 아메리카',
+  'VII':'VII. 사하라 이남 아프리카와 중·남부 아메리카',
+  'VIII':'VIII. 평화와 공존의 세계'
+};
+
+let pool = [...ALL];
+let current = 0, score = 0, answered = false, wrongList = [];
+
+function buildFilters() {
+  const fr = document.getElementById('filter-row');
+  const ab = makeFilterBtn('전체 (50)', null, true);
+  fr.appendChild(ab);
+  Object.entries(UNIT_MAP).forEach(([rom, full]) => {
+    const cnt = ALL.filter(q => q.t.startsWith(rom+'.')).length;
+    if (cnt === 0) return;
+    const short = {I:'I.세계화',II:'II.자연환경',III:'III.인문환경',
+      IV:'IV.몬순아시아',V:'V.건조아시아',VI:'VI.유럽·북미',
+      VII:'VII.아프리카·남미',VIII:'VIII.평화공존'}[rom];
+    const btn = makeFilterBtn(short+' ('+cnt+')', rom, false);
+    fr.appendChild(btn);
+  });
+}
+
+function makeFilterBtn(label, rom, isActive) {
+  const btn = document.createElement('button');
+  btn.className = 'f-btn' + (isActive ? ' active' : '');
+  btn.textContent = label;
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    pool = rom ? ALL.filter(q => q.t.startsWith(rom+'.')) : [...ALL];
+    current = 0; score = 0; wrongList = [];
+    document.getElementById('score-screen').style.display = 'none';
+    document.getElementById('quiz-card').style.display = 'block';
+    render();
+  });
+  return btn;
+}
+
+function render() {
+  if (current >= pool.length) { showScore(); return; }
+  const d = pool[current];
+  document.getElementById('q-unit').textContent = d.t;
+  document.getElementById('q-text').textContent = d.q;
+  document.getElementById('expl-box').innerHTML = '';
+  document.getElementById('expl-box').classList.remove('show');
+  document.getElementById('result-area').innerHTML = '';
+  document.getElementById('btn-next').style.display = 'none';
+  const bo = document.getElementById('btn-o');
+  const bx = document.getElementById('btn-x');
+  bo.className = 'btn-choice'; bx.className = 'btn-choice';
+  bo.disabled = false; bx.disabled = false;
+  answered = false;
+  const pct = ((current + 1) / pool.length) * 100;
+  document.getElementById('prog-fill').style.width = Math.max(pct, 2) + '%';
+  document.getElementById('q-count').textContent = (current + 1) + ' / ' + pool.length;
+  document.getElementById('score-live').textContent = '점수: ' + score;
+  document.getElementById('quiz-card').style.animation = 'none';
+  requestAnimationFrame(() => { document.getElementById('quiz-card').style.animation = ''; });
+}
+
+function answer(choice) {
+  if (answered) return;
+  answered = true;
+  const d = pool[current];
+  const ok = choice === d.a;
+  if (ok) score++; else wrongList.push(d);
+  const bo = document.getElementById('btn-o');
+  const bx = document.getElementById('btn-x');
+  bo.disabled = true; bx.disabled = true;
+  if (choice === 'O') {
+    bo.className = 'btn-choice ' + (ok ? 'correct' : 'wrong');
+    bx.className = 'btn-choice ' + (ok ? '' : 'ghost');
+  } else {
+    bx.className = 'btn-choice ' + (ok ? 'correct' : 'wrong');
+    bo.className = 'btn-choice ' + (ok ? '' : 'ghost');
+  }
+  const ra = document.getElementById('result-area');
+  ra.innerHTML = ok
+    ? '<div class="result-badge correct-badge"><span class="icon">✔</span> 정답입니다!</div>'
+    : '<div class="result-badge wrong-badge"><span class="icon">✘</span> 오답 · 정답: ' + (d.a === 'O' ? '⭕ O' : '❌ X') + '</div>';
+  const eb = document.getElementById('expl-box');
+  eb.innerHTML = '<strong>해설:</strong> ' + d.e;
+  eb.classList.add('show');
+  document.getElementById('score-live').textContent = '점수: ' + score;
+  const nb = document.getElementById('btn-next');
+  nb.style.display = 'block';
+  nb.textContent = current < pool.length - 1 ? '다음 문제 →' : '결과 보기 →';
+}
+
+function nextQ() { current++; render(); }
+
+function showScore() {
+  document.getElementById('quiz-card').style.display = 'none';
+  const ss = document.getElementById('score-screen');
+  ss.style.display = 'block';
+  document.getElementById('final-num').textContent = score;
+  document.getElementById('final-denom').textContent = '/ ' + pool.length;
+  document.getElementById('st-ok').textContent = score;
+  document.getElementById('st-no').textContent = pool.length - score;
+  document.getElementById('st-pct').textContent = Math.round(score / pool.length * 100) + '%';
+  const pct = score / pool.length;
+  const circumference = 326.7;
+  const offset = circumference - (pct * circumference);
+  setTimeout(() => {
+    document.getElementById('ring-fill').style.strokeDashoffset = offset;
+  }, 100);
+  let msg, sub;
+  if (pct === 1) { msg = '완벽합니다!'; sub = '전 문제 정답!\n이 단원은 완전히 숙지했습니다.'; }
+  else if (pct >= 0.8) { msg = '훌륭해요!'; sub = '거의 다 맞혔습니다.\n오답 해설을 한 번 더 확인해 보세요.'; }
+  else if (pct >= 0.6) { msg = '잘 하고 있어요'; sub = '절반 이상 정답!\n오답 해설을 꼼꼼히 복습하고\n다시 도전해 보세요.'; }
+  else { msg = '더 분발해 봐요'; sub = '핵심 개념 노트를 다시 펼쳐 보세요.\n반복 학습이 수능 합격의 지름길입니다.'; }
+  document.getElementById('score-msg').textContent = msg;
+  document.getElementById('score-sub').textContent = sub;
+  const bw = document.getElementById('btn-wrong');
+  bw.disabled = wrongList.length === 0;
+}
+
+function restart() {
+  current = 0; score = 0; wrongList = [];
+  document.getElementById('score-screen').style.display = 'none';
+  document.getElementById('quiz-card').style.display = 'block';
+  document.getElementById('ring-fill').style.strokeDashoffset = '326.7';
+  render();
+}
+
+function retryWrong() {
+  if (wrongList.length === 0) return;
+  pool = [...wrongList];
+  current = 0; score = 0; wrongList = [];
+  document.getElementById('score-screen').style.display = 'none';
+  document.getElementById('quiz-card').style.display = 'block';
+  document.getElementById('ring-fill').style.strokeDashoffset = '326.7';
+  render();
+}
+
+buildFilters();
+render();
+</script>
+</body>
+</html>
